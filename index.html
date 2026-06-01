@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinematic Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Elegant Serif + Modern Sans -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f3efea;
+      color: #241d25;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --purple: #c9b1ff;
+      --soft-purple: #e8ddff;
+      --pink: #ffd9e9;
+      --glass: rgba(255, 255, 255, 0.35);
+      --shadow: 0 10px 40px rgba(176, 144, 255, .18);
+      --radius: 22px;
+    }
+
+    section {
+      padding: 120px 8%;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: .55;
+      margin-bottom: 18px;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .28);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .4);
+      box-shadow: var(--shadow);
+    }
+
+    /* NAV */
+
+    nav {
+      width: max-content;
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      border-radius: 999px;
+      padding: 12px 18px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #222;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, #ead9ff 0%, transparent 35%),
+        radial-gradient(circle at right, #ffd9ea 0%, transparent 35%),
+        #f8ecec;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero h1 {
+      font-size: 110px;
+      line-height: .9;
+      font-weight: 500;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+      color: #b78eff;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 450px;
+      margin-top: 28px;
+      line-height: 1.8;
+      font-size: 15px;
+      opacity: .75;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ceb3ff, #b78eff);
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(177, 138, 255, .35);
+    }
+
+    /* HERO IMAGE */
+
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-glow {
+      position: absolute;
+      width: 380px;
+      height: 460px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(183, 142, 255, .35), rgba(255, 217, 233, .4));
+      filter: blur(40px);
+      animation: glowPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from {
+        opacity: .6;
+        transform: scale(1);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    .hero-image-frame {
+      position: relative;
+      width: 370px;
+      height: 450px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, .45);
+      box-shadow:
+        0 20px 60px rgba(176, 144, 255, .25),
+        0 0 0 1px rgba(255, 255, 255, .15),
+        inset 0 0 60px rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-image-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(180deg, transparent 60%, rgba(183, 142, 255, .12) 100%);
+      pointer-events: none;
+    }
+
+    /* Floating accent dots around image */
+    .hero-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 20px rgba(183, 142, 255, .5);
+      animation: floatDot 6s ease-in-out infinite alternate;
+    }
+
+    .hero-dot:nth-child(1) {
+      width: 14px;
+      height: 14px;
+      top: 10%;
+      left: -8%;
+      animation-delay: 0s;
+    }
+
+    .hero-dot:nth-child(2) {
+      width: 10px;
+      height: 10px;
+      bottom: 15%;
+      right: -6%;
+      animation-delay: 1.5s;
+    }
+
+    .hero-dot:nth-child(3) {
+      width: 8px;
+      height: 8px;
+      top: 50%;
+      right: -10%;
+      animation-delay: 3s;
+    }
+
+    @keyframes floatDot {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: .7;
+      }
+
+      to {
+        transform: translateY(-15px) scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    /* EXPERIENCE / JOURNEY SECTION */
+
+    .journey-section {
+      background:
+        radial-gradient(circle at 20% 80%, rgba(232, 221, 255, .4) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255, 217, 233, .3) 0%, transparent 40%),
+        #f3efea;
+    }
+
+    .tab-panels {
+      margin-top: 50px;
+      position: relative;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelFadeIn .5s ease;
+    }
+
+    .tab-panel.active-panel {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Timeline */
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(183, 142, 255, .5), rgba(255, 217, 233, .5), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 72px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all .6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 20px;
+      top: 28px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ceb3ff, #b78eff);
+      box-shadow: 0 0 0 5px rgba(183, 142, 255, .2), 0 0 20px rgba(183, 142, 255, .3);
+      z-index: 2;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .timeline-item:hover .timeline-dot {
+      transform: scale(1.3);
+      box-shadow: 0 0 0 8px rgba(183, 142, 255, .25), 0 0 30px rgba(183, 142, 255, .4);
+    }
+
+    .timeline-card {
+      background: rgba(255, 255, 255, .4);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: 0 8px 32px rgba(176, 144, 255, .1);
+      cursor: pointer;
+      transition: all .4s cubic-bezier(.22, 1, .36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ceb3ff, #f6bfd7, #ceb3ff);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease infinite;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .timeline-card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(176, 144, 255, .18);
+      border-color: rgba(183, 142, 255, .3);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .timeline-meta {
+      flex: 1;
+    }
+
+    .timeline-date {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b78eff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .timeline-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #241d25;
+      line-height: 1.2;
+    }
+
+    .timeline-company {
+      font-size: 14px;
+      color: #6b5a6e;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .timeline-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(183, 142, 255, .3);
+      background: rgba(255, 255, 255, .5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .3s ease;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .timeline-toggle:hover {
+      background: linear-gradient(135deg, #ceb3ff, #b78eff);
+      border-color: transparent;
+    }
+
+    .timeline-toggle:hover svg {
+      stroke: white;
+    }
+
+    .timeline-toggle svg {
+      width: 16px;
+      height: 16px;
+      stroke: #b78eff;
+      stroke-width: 2.5;
+      fill: none;
+      transition: transform .3s ease, stroke .3s ease;
+    }
+
+    .timeline-item.expanded .timeline-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .timeline-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s cubic-bezier(.22, 1, .36, 1),
+        margin-top .4s ease,
+        opacity .4s ease;
+      opacity: 0;
+    }
+
+    .timeline-item.expanded .timeline-details {
+      max-height: 400px;
+      margin-top: 18px;
+      opacity: 1;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #5a4d5e;
+      padding-top: 16px;
+      border-top: 1px solid rgba(183, 142, 255, .12);
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .timeline-tag {
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(206, 179, 255, .2), rgba(255, 217, 233, .2));
+      color: #7c5fad;
+      font-weight: 500;
+      border: 1px solid rgba(183, 142, 255, .15);
+    }
+
+    /* Switch button active state enhancements */
+
+    .switch button {
+      transition: all .35s cubic-bezier(.22, 1, .36, 1);
+      font-weight: 500;
+    }
+
+    .switch button:hover:not(.active) {
+      background: rgba(183, 142, 255, .1);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .about h2 {
+      font-size: 70px;
+      line-height: .95;
+      font-weight: 500;
+    }
+
+    .about h2 em {
+      font-style: italic;
+      color: #4a394f;
+    }
+
+    .about p {
+      line-height: 2;
+      opacity: .72;
+      margin-bottom: 26px;
+      font-size: 15px;
+    }
+
+    /* EXPERIENCE */
+
+    .center {
+      text-align: center;
+    }
+
+    .title {
+      font-size: 74px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .title em {
+      font-style: italic;
+      color: #453446;
+    }
+
+    .switch {
+      width: max-content;
+      display: flex;
+      padding: 7px;
+      border-radius: 999px;
+      margin: 45px auto 0;
+      gap: 8px;
+    }
+
+    .switch button {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .switch .active {
+      background: linear-gradient(135deg, #ceb3ff, #b78eff);
+      color: white;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 70px;
+    }
+
+    .project-card {
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all .5s cubic-bezier(.22, 1, .36, 1);
+      cursor: pointer;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(176, 144, 255, .2);
+    }
+
+    .project-image {
+      height: 270px;
+      background:
+        linear-gradient(135deg, #c8b0ff, #f8d8e7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.08);
+    }
+
+    /* Hover overlay */
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(36, 29, 37, .0) 0%, rgba(36, 29, 37, .65) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 28px;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .view-project-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, .35);
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transform: translateY(12px);
+      transition: all .4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .project-card:hover .view-project-btn {
+      transform: translateY(0);
+    }
+
+    .view-project-btn:hover {
+      background: rgba(255, 255, 255, .35);
+    }
+
+    .view-arrow {
+      width: 18px;
+      height: 18px;
+      transition: transform .3s ease;
+    }
+
+    .project-card:hover .view-arrow {
+      transform: translateX(3px);
+    }
+
+    .project-content {
+      padding: 24px;
+      background: #f7f2ef;
+      transition: background .3s ease;
+    }
+
+    .project-card:hover .project-content {
+      background: #f0eae5;
+    }
+
+    .project-type {
+      font-size: 11px;
+      letter-spacing: 3px;
+      opacity: .45;
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      margin-top: 12px;
+      font-size: 24px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .project-desc {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.7;
+      opacity: .6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s cubic-bezier(.22, 1, .36, 1), margin-top .4s ease, opacity .4s ease;
+    }
+
+    .project-card:hover .project-desc {
+      max-height: 80px;
+      opacity: .6;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .skill-box {
+      padding: 22px;
+      border-radius: 18px;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #eee;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c7a8ff, #f6bfd7);
+    }
+
+    /* SOFTWARE */
+
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .software-card {
+      padding: 38px 20px;
+      text-align: center;
+      border-radius: 18px;
+      transition: .4s;
+    }
+
+    .software-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .software-card h3 {
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .software-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      margin: auto;
+      background: linear-gradient(135deg, #d3bcff, #f7d4e7);
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-size: 72px;
+      line-height: .92;
+      font-weight: 500;
+    }
+
+    .contact h2 em {
+      font-style: italic;
+      color: #4d3a4f;
+    }
+
+    .contact p {
+      margin-top: 28px;
+      line-height: 1.9;
+      opacity: .7;
+    }
+
+    /* SOCIAL ICON BUTTONS */
+
+    .contact-buttons {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, .35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, .45);
+      box-shadow: 0 4px 20px rgba(176, 144, 255, .1);
+      transition: all .4s cubic-bezier(.22, 1, .36, 1);
+      position: relative;
+      text-decoration: none;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, .55);
+      box-shadow: 0 10px 30px rgba(176, 144, 255, .22);
+      border-color: rgba(183, 142, 255, .4);
+    }
+
+    .icon-btn img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(0.3);
+      transition: filter .3s ease;
+    }
+
+    .icon-btn:hover img {
+      filter: grayscale(0%) brightness(1);
+    }
+
+    /* Tooltip on hover */
+    .icon-btn::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #b78eff;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transition: all .3s ease;
+      pointer-events: none;
+    }
+
+    .icon-btn:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    form {
+      padding: 40px;
+      border-radius: 24px;
+    }
+
+    .input {
+      margin-bottom: 22px;
+    }
+
+    .input label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      opacity: .5;
+      letter-spacing: 2px;
+    }
+
+    .input input,
+    .input textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, .5);
+      padding: 18px;
+      border-radius: 14px;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid rgba(0, 0, 0, .06);
+      font-size: 13px;
+      opacity: .5;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(80px);
+      transition: 1s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:980px) {
+
+      .hero-content,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid,
+      .skills-grid,
+      .software-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 72px;
+      }
+
+      .title,
+      .contact h2,
+      .about h2 {
+        font-size: 52px;
+      }
+
+      .circle-wrapper {
+        width: 320px;
+        height: 320px;
+      }
+
+      nav {
+        width: 92%;
+      }
+
+      nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+
+  <nav class="glass">
+    <ul>
+      <li><a href="#Home">Home</a></li>
+      <li><a href="#About">About</a></li>
+      <li><a href="#Experience">Experience</a></li>
+      <li><a href="#Work">Work</a></li>
+      <li><a href="#Contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-content">
+
+      <div class="reveal">
+
+        <div class="section-label">
+          DESIGNER · ART DIRECTOR · 2026
+        </div>
+
+        <h1 class="serif">
+          Crafting
+          <span>cinematic</span>
+          digital
+          worlds.
+        </h1>
+
+        <p>
+          I design dreamy, motion-led interfaces where light, glass and
+          gradient meet. Current shaping luminous experiences for
+          forward brands.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn">View Experience</button>
+        </div>
+
+      </div>
+
+      <div class="hero-image-wrapper reveal">
+        <div class="hero-image-glow"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-image-frame">
+          <img src="Assets/WhatsApp Image 2026-05-29 at 9.58.18 PM.jpeg"
+            alt="Sanjana Srivastava — Designer & Art Director" />
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section section id="About" class="about">
+
+    <div class="container about-grid">
+
+      <div></div>
+
+      <div class="reveal">
+
+        <div class="section-label">
+          ABOUT
+        </div>
+
+        <h2 class="serif">
+          A quiet maker of
+          <em>loud</em> ideas.
+        </h2>
+
+        <p>
+          For nearly a decade I've shaped products at the intersection
+          of brand and motion — from luxury labels to immersive
+          early-stage startups.
+        </p>
+
+        <p>
+          My work is guided by restraint, light, and a belief that great
+          interfaces feel like architecture: composed, breathing, and quietly
+          cinematic.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section id="Experience" class="journey-section">
+
+    <div class="container">
+
+      <div class="center reveal">
+
+        <div class="section-label">
+          JOURNEY
+        </div>
+
+        <h2 class="title serif">
+          Experience &
+          <em>Education</em>
+        </h2>
+
+        <div class="switch glass" id="journeySwitch">
+          <button class="active" data-tab="experience">Experience</button>
+          <button data-tab="education">Education</button>
+        </div>
+
+      </div>
+
+      <!-- TAB PANELS -->
+      <div class="tab-panels">
+
+        <!-- EXPERIENCE PANEL -->
+        <div class="tab-panel active-panel" id="panel-experience">
+          <div class="timeline">
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div class="timeline-meta">
+                    <div class="timeline-date">2025 — Present</div>
+                    <div class="timeline-role">Senior Art Director</div>
+                    <div class="timeline-company">Luminara Creative Studio</div>
+                  </div>
+                  <div class="timeline-toggle" aria-label="Toggle details">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="timeline-details">
+                  <div class="timeline-desc">
+                    Leading brand identity and motion design for premium clients across fashion, tech, and architecture.
+                    Directing a team of 4 designers, crafting immersive digital campaigns, and establishing cohesive
+                    visual systems that blend cinematic storytelling with functional UX.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">Brand Identity</span>
+                    <span class="timeline-tag">Motion Design</span>
+                    <span class="timeline-tag">Team Lead</span>
+                    <span class="timeline-tag">Creative Strategy</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div class="timeline-meta">
+                    <div class="timeline-date">2023 — 2025</div>
+                    <div class="timeline-role">UI/UX Designer</div>
+                    <div class="timeline-company">Velvet Digital Agency</div>
+                  </div>
+                  <div class="timeline-toggle" aria-label="Toggle details">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="timeline-details">
+                  <div class="timeline-desc">
+                    Designed and prototyped user interfaces for 15+ digital products — from e-commerce platforms to
+                    editorial websites. Specialized in glassmorphic design systems, responsive layouts, and
+                    micro-interaction patterns that boosted user engagement by 40%.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">UI Design</span>
+                    <span class="timeline-tag">Prototyping</span>
+                    <span class="timeline-tag">Design Systems</span>
+                    <span class="timeline-tag">Figma</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div class="timeline-meta">
+                    <div class="timeline-date">2022 — 2023</div>
+                    <div class="timeline-role">Graphic Designer</div>
+                    <div class="timeline-company">Moonlit Studios</div>
+                  </div>
+                  <div class="timeline-toggle" aria-label="Toggle details">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="timeline-details">
+                  <div class="timeline-desc">
+                    Created visual identities, marketing collateral, and social media campaigns for early-stage
+                    startups. Developed brand guidelines, illustrations, and print-ready assets. Collaborated directly
+                    with founders to translate vision into compelling visual narratives.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">Visual Identity</span>
+                    <span class="timeline-tag">Illustration</span>
+                    <span class="timeline-tag">Print Design</span>
+                    <span class="timeline-tag">Adobe Suite</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div class="timeline-meta">
+                    <div class="timeline-date">2021 — 2022</div>
+                    <div class="timeline-role">Freelance Designer</div>
+                    <div class="timeline-company">Independent</div>
+                  </div>
+                  <div class="timeline-toggle" aria-label="Toggle details">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="timeline-details">
+                  <div class="timeline-desc">
+                    Built a diverse portfolio working with independent brands, musicians, and local businesses. Handled
+                    end-to-end creative direction — from logo design and packaging to social media templates and website
+                    mockups.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">Freelance</span>
+                    <span class="timeline-tag">Logo Design</span>
+                    <span class="timeline-tag">Packaging</span>
+                    <span class="timeline-tag">Web Mockups</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- EDUCATION PANEL -->
+        <div class="tab-panel" id="panel-education">
+          <div class="timeline">
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-header">
+                  <div class="timeline-meta">
+                    <div class="timeline-date">2025 — 2028 (NOW)</div>
+                    <div class="timeline-role">B.Sc in Animation</div>
+                    <div class="timeline-company">Asian Academy of Film and Television</div>
+                  </div>
+                  <div class="timeline-toggle" aria-label="Toggle details">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="timeline-details">
+                  <div class="timeline-desc">
+                    Studying visual communication, typography, motion graphics, and interactive design. Focus on
+                    cinematic UI, editorial design, and brand strategy. Active participant in design exhibitions and
+                    inter-college creative competitions.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">Visual Communication</span>
+                    <span class="timeline-tag">Typography</span>
+                    <span class="timeline-tag">Motion Graphics</span>
+                    <span class="timeline-tag">Interactive Design</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECTS -->
+
+            <section id="Work">
+
+              <div class="container">
+
+                <div class="center reveal">
+
+                  <div class="section-label">
+                    SELECTED WORK
+                  </div>
+
+                  <h2 class="title serif">
+                    Projects
+                    <em>in light</em>
+                  </h2>
+
+                </div>
+
+                <div class="projects-grid">
+
+                  <a href="https://www.linkedin.com/posts/sanjana-kumari-1101073b4_mattepainting-digitalart-preproduction-share-7442952191533039616-4cVp/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAF8e5eMB42mOuItwXcBYfwXyncaGoYvLMF4"
+                    target="_blank" class="project-card glass reveal">
+                    <div class="project-image">
+                      <img src="Assets/01.jpg" alt="Sable — Slow Fashion House">
+                      <div class="project-overlay">
+                        <div class="view-project-btn">
+                          View Project
+                          <svg class="view-arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="project-content">
+                      <div class="project-type">BRAND SYSTEM</div>
+                      <div class="project-title">Sable — Slow Fashion House</div>
+                      <div class="project-desc">A complete brand identity for a luxury slow fashion label — from logo
+                        suite to
+                        editorial lookbook design.</div>
+                    </div>
+                  </a>
+
+                  <a href="https://www.behance.net/gallery/238326831/Mood-Board" target="_blank"
+                    class="project-card glass reveal">
+                    <div class="project-image">
+                      <img src="Assets/02.png" alt="Hello — AI Music Studio">
+                      <div class="project-overlay">
+                        <div class="view-project-btn">
+                          View Project
+                          <svg class="view-arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="project-content">
+                      <div class="project-type">PRODUCT · MOTION</div>
+                      <div class="project-title">Hello — AI Music Studio</div>
+                      <div class="project-desc">Product UI and motion design for an AI-powered music creation platform
+                        with
+                        cinematic interactions.</div>
+                    </div>
+                  </a>
+
+                  <a href="https://www.behance.net/sanjanakumari63" target="_blank" class="project-card glass reveal">
+                    <div class="project-image">
+                      <img src="Assets/03.jpg" alt="Hello — AI Music Studio">
+                      <div class="project-overlay">
+                        <div class="view-project-btn">
+                          View Project
+                          <svg class="view-arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="project-content">
+                      <div class="project-type">EDITORIAL WEB</div>
+                      <div class="project-title">Nocturne Magazine Vol.03</div>
+                      <div class="project-desc">A responsive editorial website blending typography-first design with
+                        immersive
+                        scroll-driven storytelling.</div>
+                    </div>
+                  </a>
+
+                  <a href="https://www.behance.net/sanjanakumari63" target="_blank" class="project-card glass reveal">
+                    <div class="project-image">
+                      <img src="Assets/04.jpg" alt="Hello — AI Music Studio">
+                      <div class="project-overlay">
+                        <div class="view-project-btn">
+                          View Project
+                          <svg class="view-arrow" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="project-content">
+                      <div class="project-type">ARCHITECTURE</div>
+                      <div class="project-title">Atlas Architects 2026</div>
+                      <div class="project-desc">Website and visual identity for a contemporary architecture firm —
+                        minimal,
+                        spatial, and luminous.</div>
+                    </div>
+                  </a>
+
+                </div>
+
+              </div>
+
+            </section>
+
+            <!-- SKILLS -->
+
+            <section id="Skills">
+
+              <div class="container">
+
+                <div class="center reveal">
+
+                  <div class="section-label">
+                    CAPABILITIES
+                  </div>
+
+                  <h2 class="title serif">
+                    Skills
+                  </h2>
+
+                </div>
+
+                <div class="skills-grid">
+
+                  <div class="skill-box glass reveal">
+
+                    <div class="skill-top">
+                      <span>Product Design</span>
+                      <span>95%</span>
+                    </div>
+
+                    <div class="bar">
+                      <span style="width:95%"></span>
+                    </div>
+
+                  </div>
+
+                  <div class="skill-box glass reveal">
+
+                    <div class="skill-top">
+                      <span>Motion & Animation</span>
+                      <span>92%</span>
+                    </div>
+
+                    <div class="bar">
+                      <span style="width:92%"></span>
+                    </div>
+
+                  </div>
+
+                  <div class="skill-box glass reveal">
+
+                    <div class="skill-top">
+                      <span>Design Systems</span>
+                      <span>84%</span>
+                    </div>
+
+                    <div class="bar">
+                      <span style="width:84%"></span>
+                    </div>
+
+                  </div>
+
+                  <div class="skill-box glass reveal">
+
+                    <div class="skill-top">
+                      <span>Art Direction</span>
+                      <span>78%</span>
+                    </div>
+
+                    <div class="bar">
+                      <span style="width:78%"></span>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </section>
+
+            <!-- SOFTWARE -->
+
+            <section id="Software">
+
+              <div class="container">
+
+                <div class="center reveal">
+
+                  <div class="section-label">
+                    TOOLKIT
+                  </div>
+
+                  <h2 class="title serif">
+                    Software
+                  </h2>
+
+                </div>
+
+
+
+
+                <div class="software-card glass reveal">
+
+                  <img src="Assets/Adobe-illustrator-icon.svg" style="padding-top: 11px; height: 50px;"></iframe>
+                  <h3>After Illustrator</h3>
+                </div>
+
+                <div class="software-card glass reveal">
+
+                  <img src="Assets/Adobe_Photoshop_CC_2026_icon.svg" style="padding-top: 11px; height: 50px;"></iframe>
+                  <h3>Adobe Photoshop</h3>
+                </div>
+
+                <div class="software-card glass reveal">
+
+                  <img src="Assets/Adobe_Indesign_CC_2026_icon.svg" style="padding-top: 11px; height: 50px;"></iframe>
+                  <h3>Adobe Indesign</h3>
+                </div>
+
+                <div class="software-card glass reveal">
+
+                  <img src="Assets/Adobe_Premiere_Pro_CC_icon.svg" style="padding-top: 11px; height: 50px;"></iframe>
+                  <h3>Adobe Premiere Pro</h3>
+                </div>
+
+                <div class="software-card glass reveal">
+
+                  <img src="Assets/Adobe_After_Effects_CC_2026_icon.svg"
+                    style="padding-top: 11px; height: 50px;"></iframe>
+                  <h3>Adobe After Effects</h3>
+                </div>
+
+                <div class="software-card glass reveal">
+
+                  <img src="Assets/Adobe_Animate_CC_icon_(2020).svg" style="padding-top: 11px; height: 50px;"></iframe>
+                  <h3>Adobe Animate</h3>
+                </div>
+
+              </div>
+
+          </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="Contact" class="contact">
+
+    <div class="container contact-grid">
+
+      <div class="reveal">
+
+        <div class="section-label">
+          CONTACT
+        </div>
+
+        <h2 class="serif">
+          Let's craft
+          something
+          <em>luminous.</em>
+        </h2>
+
+        <div style="margin-top:24px;">
+          <a href="mailto:sanjanakumari35420@gmail.com" class="btn" style="display:inline-block;text-decoration:none;">
+            Connect
+          </a>
+        </div>
+
+        <!-- CONTACT BUTTONS -->
+        <div class="contact-buttons">
+
+          <a href="https://www.behance.net/sanjanakumari63" target="_blank" class="icon-btn" data-label="Behance">
+            <img src="Assets/Cib-behance_(CoreUI_Icons_v1.0.0).svg" alt="Behance">
+          </a>
+
+          <a href="https://www.linkedin.com/in/sanjana-kumari-1101073b4/" target="_blank" class="icon-btn"
+            data-label="LinkedIn">
+            <img src="Assets/Linkedin-logo-blue-In-square-40px.png" alt="LinkedIn">
+          </a>
+
+          <a href="https://www.youtube.com/channel/UC7ww0kfMFyI98dADl6f-6Wg" target="_blank" class="icon-btn"
+            data-label="YouTube">
+            <img src="Assets/YouTube_full-color_icon_(2024).svg" alt="YouTube">
+          </a>
+
+          <a href="mailto:sanjanakumari35420@gmail.com" class="icon-btn" data-label="Email">
+            <img src="Assets/Gmail_logo.png" alt="Email">
+          </a>
+
+        </div>
+
+        <p>
+          Currently accepting select projects for late 2026.
+          I respond to every note personally within 48 hours.
+        </p>
+
+      </div>
+
+      <form class="glass reveal">
+
+        <div class="input">
+          <label>NAME</label>
+          <input type="text" placeholder="Your name">
+        </div>
+
+
+
+        <div class="input">
+          <label>EMAIL</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+
+        <div class="input">
+          <label>PROJECT</label>
+          <textarea placeholder="Tell me about the world you'd like to build."></textarea>
+        </div>
+
+        <button class="btn">
+          Send message
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Sanjana Srivastava — designed in light and glass.
+  </footer>
+
+  <!-- JS -->
+
+  <script>
+
+    /* ── Scroll Reveal ── */
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    function checkReveals() {
+      reveals.forEach(reveal => {
+        const windowHeight = window.innerHeight;
+        const revealTop = reveal.getBoundingClientRect().top;
+        if (revealTop < windowHeight - 100) {
+          reveal.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkReveals);
+    checkReveals(); // run once on load
+
+    /* ── Journey Tab Switching ── */
+
+    const switchBtns = document.querySelectorAll('#journeySwitch button');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    switchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+
+        // Update active button
+        switchBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Show matching panel
+        const target = btn.getAttribute('data-tab');
+        panels.forEach(p => {
+          p.classList.remove('active-panel');
+          if (p.id === 'panel-' + target) {
+            p.classList.add('active-panel');
+            // Re-animate timeline items
+            animateTimeline(p);
+          }
+        });
+      });
+    });
+
+    /* ── Timeline Card Expand / Collapse ── */
+
+    document.querySelectorAll('.timeline-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const item = card.closest('.timeline-item');
+        const wasExpanded = item.classList.contains('expanded');
+
+        // Collapse all siblings first
+        item.closest('.timeline').querySelectorAll('.timeline-item').forEach(i => {
+          i.classList.remove('expanded');
+        });
+
+        // Toggle clicked
+        if (!wasExpanded) {
+          item.classList.add('expanded');
+        }
+      });
+    });
+
+    /* ── Staggered Timeline Entry Animation ── */
+
+    function animateTimeline(panel) {
+      const items = panel.querySelectorAll('.timeline-item');
+      items.forEach((item, i) => {
+        item.classList.remove('visible');
+        setTimeout(() => {
+          item.classList.add('visible');
+        }, 120 * i);
+      });
+    }
+
+    // Observe when timeline panels scroll into view
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const activePanel = entry.target.querySelector('.tab-panel.active-panel');
+          if (activePanel) animateTimeline(activePanel);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const tabPanelsEl = document.querySelector('.tab-panels');
+    if (tabPanelsEl) timelineObserver.observe(tabPanelsEl);
+
+  </script>
+
+</body>
+
+</html>
